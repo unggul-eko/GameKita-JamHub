@@ -1,0 +1,35 @@
+digraph JamHub_Conceptual_Overview {
+	bgcolor=white fontname="DejaVu Sans" fontsize=22 label="GameKita JamHub — Conceptual Data Domains" labelloc=t nodesep=0.55 pad=0.3 rankdir=LR ranksep=1.0 splines=ortho
+	node [color="#64748B" fontname="DejaVu Sans" fontsize=12 margin="0.18,0.12" shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 color="#64748B" fontname="DejaVu Sans" fontsize=9]
+	identity [label="IDENTITY & ACCESS
+users · skills · user_skills" fillcolor="#EAF2FF"]
+	opportunity [label="OPPORTUNITY CATALOG
+opportunities · organizers" fillcolor="#E9F7F0"]
+	sources [label="EXTERNAL SOURCES
+event_sources · external_event_records
+event_sync_runs · event_sync_logs" fillcolor="#E9F7F0"]
+	teams [label="TEAM MANAGEMENT
+teams · team_members
+team_captain_transfers" fillcolor="#FFF3E4"]
+	roles [label="DEVELOPMENT ROLES
+development_roles · team_member_roles" fillcolor="#FFF3E4"]
+	recruitment [label="TEAM RECRUITMENT
+team_recruitments · recruitment_applications" fillcolor="#FFF3E4"]
+	participation [label="PARTICIPATION
+opportunity_participations
+participation_members" fillcolor="#F4ECFF"]
+	support [label="DISCOVERY SUPPORT
+event_bookmarks · event_suggestions" fillcolor="#F4ECFF"]
+	identity -> teams [label="members create / join"]
+	teams -> roles [label="member assignments"]
+	teams -> recruitment [label="vacancies / applications"]
+	identity -> recruitment [label=applicants]
+	opportunity -> sources [label="external provenance"]
+	sources -> opportunity [label="normalized event records"]
+	opportunity -> participation [label=registrations]
+	teams -> participation [label="team participation"]
+	identity -> participation [label="participant roster"]
+	identity -> support [label="member actions"]
+	opportunity -> support [label="bookmarks / suggestions"]
+}

@@ -1,0 +1,48 @@
+digraph "AD-01" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-01  |  Autentikasi Pengguna\nRegistrasi, login, dan logout\nUC-01 | FR-AUTH-01, FR-AUTH-02" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	open [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>CALON MEMBER / MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka halaman autentikasi</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	choice [label="Pilih aksi?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.3]
+	reg [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>CALON MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengisi formulir registrasi</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	valreg [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi field dan keunikan akun</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dreg [label="Data valid?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.35]
+	errreg [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan pesan validasi; akun tidak dibuat</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	create [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuat akun Member dan menyimpan password hash</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	regok [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan konfirmasi registrasi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	login [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memasukkan identifier dan password</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	verify [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memverifikasi kredensial</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dlogin [label="Kredensial benar?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	errlogin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan pesan login generik</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	session [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuat sesi terautentikasi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	redirect [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengalihkan Member ke halaman tujuan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	logout [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih logout dari sesi aktif</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	invalidate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menginvalidasi sesi saat ini</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	logoutok [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan konfirmasi logout</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> open
+	open -> choice
+	choice -> reg [label=Registrasi]
+	choice -> login [label=Login]
+	choice -> logout [label=Logout]
+	reg -> valreg
+	valreg -> dreg
+	dreg -> errreg [label=Tidak]
+	errreg -> reg [label="Perbaiki data"]
+	dreg -> create [label=Ya]
+	create -> regok
+	regok -> e
+	login -> verify
+	verify -> dlogin
+	dlogin -> errlogin [label=Tidak]
+	errlogin -> login [label="Coba lagi"]
+	dlogin -> session [label=Ya]
+	session -> redirect
+	redirect -> e
+	logout -> invalidate
+	invalidate -> logoutok
+	logoutok -> e
+	note01 [label="Catatan validasi: field registrasi dan metode verifikasi akun belum ditentukan dalam SRS/UCD; validasi sebelum implementasi." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	reg -> note01 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

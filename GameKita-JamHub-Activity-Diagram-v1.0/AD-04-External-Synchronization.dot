@@ -1,0 +1,78 @@
+digraph "AD-04" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-04  |  Konfigurasi Sumber dan Sinkronisasi Eksternal\nSinkronisasi harian/manual, retrieval, normalisasi, deduplikasi, dan logging\nUC-08–UC-12, UC-14 | FR-SRC-01–FR-SRC-09" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	action [label="Pilih proses?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	adminconfig [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka katalog sumber eksternal</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	editconfig [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menambah/mengubah nama, URL, connector, dan status aktif</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	configvalid [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi konfigurasi sumber</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dconfig [label="Konfigurasi valid?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.45]
+	configerr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan error konfigurasi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	saveconfig [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan katalog sumber</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	manual [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menjalankan sinkronisasi manual</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	daily [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3A7E4A"><B>DAILY SCHEDULER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memicu sinkronisasi harian</FONT></TD></TR></TABLE>> color="#3A7E4A" fillcolor="#E7F5EA" shape=box style="rounded,filled"]
+	run [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuat sync run dan mencatat waktu/pemicu</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	sources [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih seluruh sumber berstatus aktif</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	enabled [label="Ada sumber aktif?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.4]
+	none [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat run kosong/skipped sesuai kebijakan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	retrieve [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#7652A8"><B>CONNECTOR</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengambil data melalui API/feed/halaman publik yang diizinkan</FONT></TD></TR></TABLE>> color="#7652A8" fillcolor="#F1E9FF" shape=box style="rounded,filled"]
+	response [label="Respons dan struktur didukung?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.8]
+	fail [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat error/time-out/parsing; lanjut ke sumber berikutnya</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	extract [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#7652A8"><B>CONNECTOR</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengekstrak kandidat field dan provenance sumber</FONT></TD></TR></TABLE>> color="#7652A8" fillcolor="#F1E9FF" shape=box style="rounded,filled"]
+	normalize [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menormalisasi title, tanggal, URL, kategori, organizer</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	mappable [label="Field dapat dipetakan?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	incomplete [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menahan sebagai incomplete/unverified atau menolak sesuai kebijakan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dedup [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa source ID, URL, title, dan sinyal tanggal</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	match [label="Hasil pencocokan?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.6]
+	exact [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menautkan record sumber ke opportunity yang sudah ada</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	uncertain [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menandai kemungkinan duplikat/konflik untuk Admin</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	new [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan kandidat opportunity baru beserta provenance</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	more [label="Masih ada sumber aktif?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.7]
+	finish [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat end time, hasil per sumber, dan ringkasan run</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	showlogs [label="Admin ingin melihat log?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.6]
+	logs [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Melihat hasil sinkronisasi dan error connector</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> action
+	action -> adminconfig [label="Kelola sumber"]
+	action -> manual [label="Sinkronisasi manual"]
+	action -> daily [label="Jadwal harian"]
+	adminconfig -> editconfig
+	editconfig -> configvalid
+	configvalid -> dconfig
+	dconfig -> configerr [label=Tidak]
+	configerr -> editconfig [label=Perbaiki]
+	dconfig -> saveconfig [label=Ya]
+	saveconfig -> e
+	manual -> run
+	daily -> run
+	run -> sources
+	sources -> enabled
+	enabled -> none [label=Tidak]
+	none -> finish
+	enabled -> retrieve [label=Ya]
+	retrieve -> response
+	response -> fail [label=Tidak]
+	fail -> more
+	response -> extract [label=Ya]
+	extract -> normalize
+	normalize -> mappable
+	mappable -> incomplete [label=Tidak]
+	incomplete -> more
+	mappable -> dedup [label=Ya]
+	dedup -> match
+	match -> exact [label="Cocok persis"]
+	match -> uncertain [label="Mungkin duplikat"]
+	match -> new [label="Tidak ada kecocokan"]
+	exact -> more
+	uncertain -> more
+	new -> more
+	more -> retrieve [label="Ya / sumber berikutnya"]
+	more -> finish [label=Tidak]
+	finish -> showlogs
+	showlogs -> logs [label=Ya]
+	showlogs -> e [label=Tidak]
+	logs -> e
+	note04 [label="TBD: jam dan timezone sinkronisasi (A-12), aturan canonical matching/konflik (A-13), kebijakan record tidak lengkap, dan overlap run. Kegagalan satu connector tidak menghentikan connector lain." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	retrieve -> note04 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

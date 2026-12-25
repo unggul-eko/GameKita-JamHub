@@ -1,0 +1,75 @@
+digraph "AD-07" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-07  |  Pendaftaran Opportunity Internal\nPendaftaran individual/tim, validasi konflik, pending review, approval/rejection\nUC-23–UC-25, UC-29 | FR-PART-01–04, FR-ADMIN-02, FR-PART-07" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	select [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER / KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih opportunity internal</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	mode [label="Mode partisipasi?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	individual [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengisi formulir pendaftaran individual</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	team [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih tim dan mengisi formulir pendaftaran tim</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	allowed [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa mode yang diizinkan dan status opportunity</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dallowed [label="Mode dan opportunity valid?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.8]
+	block [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memblokir pengajuan dan menampilkan alasan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	roster [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengambil roster aktif tim</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	check [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa anggota dan partisipasi pada opportunity yang sama</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	conflict [label="Ada anggota konflik?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	conflicterr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengidentifikasi anggota konflik dan meminta koreksi roster</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	fields [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi field wajib dan eligibility</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dfields [label="Data memenuhi syarat?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.6]
+	fielderror [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan error validasi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	capacity [label="Kapasitas dikonfigurasi?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.75]
+	capcheck [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa sisa kapasitas</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	capavail [label="Slot tersedia?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.3]
+	save [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan satu registration berstatus pending review</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	confirm [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengonfirmasi bahwa pendaftaran menunggu review</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	reviewer [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN / PANITIA BERWENANG</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka antrean pendaftaran internal</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF7E8" shape=box style="rounded,filled"]
+	auth [label="Reviewer berwenang?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	deny [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak keputusan karena tidak berwenang</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	inspect [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>REVIEWER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa detail, peserta/tim, eligibility, dan kapasitas</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF7E8" shape=box style="rounded,filled"]
+	decision [label="Keputusan reviewer?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	approve [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>REVIEWER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih Approve</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF7E8" shape=box style="rounded,filled"]
+	reject [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>REVIEWER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih Reject dan alasan opsional</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF7E8" shape=box style="rounded,filled"]
+	record [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat status, reviewer, waktu, dan alasan jika ada</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	status [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan status terbaru kepada pendaftar/ketua</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> select
+	select -> mode
+	mode -> individual [label=Individual]
+	mode -> team [label=Team]
+	individual -> allowed
+	team -> allowed
+	allowed -> dallowed
+	dallowed -> block [label=Tidak]
+	block -> e
+	dallowed -> fields [label=Individual]
+	dallowed -> roster [label=Team]
+	roster -> check
+	check -> conflict
+	conflict -> conflicterr [label=Ya]
+	conflicterr -> e
+	conflict -> fields [label=Tidak]
+	fields -> dfields
+	dfields -> fielderror [label=Tidak]
+	fielderror -> e
+	dfields -> capacity [label=Ya]
+	capacity -> save [label="Tidak / tanpa batas"]
+	capacity -> capcheck [label=Ya]
+	capcheck -> capavail
+	capavail -> block [label=Tidak]
+	capavail -> save [label=Ya]
+	save -> confirm
+	confirm -> reviewer
+	reviewer -> auth
+	auth -> deny [label=Tidak]
+	deny -> e
+	auth -> inspect [label=Ya]
+	inspect -> decision
+	decision -> approve [label=Approve]
+	decision -> reject [label=Reject]
+	approve -> record
+	reject -> record
+	record -> status
+	status -> e
+	note07 [label="TBD A-02: delegasi approval Panitia. A-04: kapasitas, waiting list, pembatalan, dan field form. A-15/A-16: snapshot roster dan kebijakan perubahan roster setelah pengajuan." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	capacity -> note07 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

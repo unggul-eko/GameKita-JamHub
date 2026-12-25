@@ -1,0 +1,75 @@
+digraph "AD-06" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-06  |  Recruitment dan Penerimaan Anggota\nCreate vacancy, apply/reapply, review, row lock, dan atomic add-member\nUC-18–UC-20, UC-22 | FR-REC-01–07, BR-06–10" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	act [label="Pilih aktivitas recruitment?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.85]
+	captain [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka recruitment management</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	vacancy [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih satu development role, jumlah slot, deskripsi, deadline opsional</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	vvalidate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi role aktif dan kapasitas positif</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dv [label="Lowongan valid?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.35]
+	verr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan error lowongan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	savevac [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan lowongan dengan status sesuai</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	browse [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menelusuri lowongan dan melihat slot/role/tim</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	open [label="Lowongan open dan slot tersedia?" color="#A98522" fillcolor="#FFF8DB" height=0.85 margin="0.07,0.04" shape=diamond style=filled width=2.0]
+	block [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memblokir lamaran dan menampilkan alasan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	apply [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengisi pesan/data lamaran</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	elig [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa status, kapasitas, dan kelayakan pelamar</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dapply [label="Boleh melamar?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.45]
+	applyerr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan konflik: sudah diterima/anggota/pending</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	pending [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan application baru berstatus pending</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	review [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka daftar dan meninjau lamaran pending</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	decision [label="Keputusan ketua?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	reject [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih Reject dan alasan opsional</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	rejrecord [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat rejected, reviewer, waktu; riwayat dipertahankan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	accept [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih Accept</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	begin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memulai DB transaction</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	lock [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengunci baris recruitment dengan row-level lock</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	checkcap [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa ulang status, slot, applicant, dan membership constraints</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dcap [label="Semua pemeriksaan lolos?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.75]
+	rollback [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Rollback; lamaran tidak ditandai accepted</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	commit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat accepted + membership + role assignment dalam transaksi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	full [label="Slot menjadi penuh?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	filled [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengubah status lowongan menjadi filled</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	openstill [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mempertahankan lowongan open</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> act
+	act -> captain [label="Buat lowongan"]
+	act -> browse [label="Cari lowongan"]
+	captain -> vacancy
+	vacancy -> vvalidate
+	vvalidate -> dv
+	dv -> verr [label=Tidak]
+	verr -> vacancy [label=Perbaiki]
+	dv -> savevac [label=Ya]
+	savevac -> e
+	browse -> open
+	open -> block [label=Tidak]
+	block -> e
+	open -> apply [label=Ya]
+	apply -> elig
+	elig -> dapply
+	dapply -> applyerr [label=Tidak]
+	applyerr -> e
+	dapply -> pending [label=Ya]
+	pending -> review
+	review -> decision
+	decision -> reject [label=Reject]
+	reject -> rejrecord
+	rejrecord -> e
+	decision -> accept [label=Accept]
+	accept -> begin
+	begin -> lock
+	lock -> checkcap
+	checkcap -> dcap
+	dcap -> rollback [label=Tidak]
+	rollback -> e
+	dcap -> commit [label=Ya]
+	commit -> full
+	full -> filled [label=Ya]
+	full -> openstill [label=Tidak]
+	filled -> e
+	openstill -> e
+	note06 [label="TBD A-06: lowongan umum atau terkait event. A-08: satu pending application masih proposed. A-09: nasib lamaran pending lain saat slot penuh belum diputuskan. A-10: kebijakan deadline belum final. Tidak ada auto-expire yang diasumsikan di diagram ini." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	checkcap -> note06 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

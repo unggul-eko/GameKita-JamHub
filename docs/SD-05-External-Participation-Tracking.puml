@@ -1,0 +1,28 @@
+@startuml
+title Sequence Diagram - External Opportunity Participation Tracking\nUC-26, UC-27, UC-28 | FR-PART-05, FR-PART-06, FR-PART-08, BR-12
+hide footbox
+autonumber
+actor "Member / Ketua Tim" as user
+boundary "Browser" as browser
+control "Participation Controller" as controller
+control "External Tracking Service" as service #E6F5EF
+participant "Official Organizer Website" as organizer #EDE5FA
+database "MySQL Database" as db
+user -> browser: Open external opportunity details
+browser -> controller: GET opportunity detail
+controller -> db: Load organizer, eligibility, official URL
+controller --> browser: Show details and Visit Organizer link
+user -> browser: Click external registration link
+alt [Verified official URL available]
+browser -> organizer: Open/redirect to organizer website
+user -> organizer: Register directly on organizer platform
+else [URL missing or destination unavailable]
+browser --> user: Show link unavailable message
+end
+user -> browser: Return; choose intent or self-report status
+browser -> controller: POST external tracking status
+controller -> service: Validate allowed status; explain self-report label
+service -> db: Save status, provenance, and timestamp
+controller --> browser: Show history as Self-reported
+note over user,browser,controller,service,organizer,db: JamHub does not register users externally. A click or self-report is not organizer-confirmed without evidence/integration (A-14).
+@enduml

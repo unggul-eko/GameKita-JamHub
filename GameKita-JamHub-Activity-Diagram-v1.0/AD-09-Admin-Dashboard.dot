@@ -1,0 +1,33 @@
+digraph "AD-09" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-09  |  Dashboard Summary Admin\nMengambil dan menampilkan ringkasan opportunity, tim, registrasi, dan recruitment\nUC-30 | FR-DASH-01 (P1)" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	admin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka dashboard administrasi</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	auth [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa sesi dan hak akses Admin</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	valid [label="Admin berwenang?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.5]
+	deny [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak akses dashboard</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	query [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengambil ringkasan opportunity, tim, registrasi, dan recruitment</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	results [label="Semua query berhasil?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.7]
+	partial [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan metrik tersedia dan error pada metrik gagal</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	complete [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menghitung dan menampilkan kartu/grafik ringkasan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	zero [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan nilai nol/empty state untuk metrik tanpa data</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	navigate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih navigasi ke halaman pengelolaan terkait</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> admin
+	admin -> auth
+	auth -> valid
+	valid -> deny [label=Tidak]
+	deny -> e
+	valid -> query [label=Ya]
+	query -> results
+	results -> partial [label="Sebagian gagal"]
+	results -> complete [label="Semua berhasil"]
+	complete -> zero [label="Ada metrik tanpa record"]
+	complete -> navigate [label="Ada data"]
+	zero -> navigate
+	partial -> navigate
+	navigate -> e
+	note09 [label="UC-30 berprioritas P1: dashboard statistik diinginkan jika waktu memungkinkan, bukan syarat inti MVP. Metrik persis belum ditetapkan." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	query -> note09 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

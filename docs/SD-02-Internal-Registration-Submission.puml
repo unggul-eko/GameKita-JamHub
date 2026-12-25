@@ -1,0 +1,34 @@
+@startuml
+title Sequence Diagram - Submit Internal Opportunity Registration\nUC-23, UC-24, UC-29 | FR-PART-01 to FR-PART-04, FR-PART-07, BR-05, BR-11
+hide footbox
+autonumber
+actor "Member / Ketua Tim" as actor
+boundary "Browser" as browser
+control "Participation Controller" as controller
+control "Participation Service" as service #E6F5EF
+database "MySQL Database" as db
+actor -> browser: Select internal opportunity and mode
+browser -> controller: POST internal registration
+controller -> service: Validate request; submitRegistration()
+service -> db: BEGIN; load opportunity settings
+service -> service: Check internal, published, eligibility, deadline, mode
+alt [Individual registration]
+service -> db: Check Member conflict for this opportunity
+else [Team registration by captain]
+service -> db: Check captain; load active team roster
+service -> db: Check one team per Member per opportunity
+end
+service -> service: Check capacity if configured [A-04]
+alt [Mode, eligibility, conflict, and capacity valid]
+service -> db: Create pending_review registration + participant refs
+service -> db: Save roster snapshot only if approved [A-15]
+service -> db: COMMIT
+service --> controller: Return pending_review status
+controller --> browser: Show request awaiting approval
+else [Invalid mode, conflict, or capacity unavailable]
+service -> db: ROLLBACK; no registration created
+service --> controller: Return validation error
+controller --> browser: Show reason and request correction
+end
+note over actor,browser,controller,service,db: A-04: internal capacity/waitlist are TBD. A-15/A-16: roster snapshot and post-registration roster changes are TBD.
+@enduml

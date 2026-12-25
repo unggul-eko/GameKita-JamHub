@@ -1,0 +1,43 @@
+@startuml
+title Sequence Diagram - External Event Synchronization\nUC-09, UC-10, UC-11, UC-12, UC-13 | FR-SRC-02 to FR-SRC-09, BR-13, BR-14
+hide footbox
+autonumber
+actor "Admin / Scheduler" as trigger
+control "Sync Command / Route" as entry
+control "Sync Orchestrator" as orchestrator #E6F5EF
+control "Source Connector" as connector #E6F5EF
+participant "External Source" as source #EDE5FA
+control "Normalize / Deduplicate" as normalizer #E6F5EF
+database "MySQL" as db
+alt [Manual trigger by Admin]
+trigger -> entry: Admin starts synchronization
+else [Daily scheduled trigger]
+trigger -> entry: Scheduler starts daily command
+end
+entry -> orchestrator: Start sync run; save trigger and start time
+orchestrator -> db: Load enabled external sources
+alt [At least one source enabled]
+loop For each enabled source
+orchestrator -> connector: Run configured source connector
+connector -> source: Request allowed API/feed/public page
+alt [Source response succeeds]
+source --> connector: Return payload
+connector -> normalizer: Extract fields, source ID and URL; normalize
+normalizer -> db: Match source ID, URL, title, date
+alt [Exact match]
+normalizer -> db: Link source record to existing opportunity
+else [New candidate]
+normalizer -> db: Save unverified candidate + source
+else [Uncertain duplicate/conflict]
+normalizer -> db: Flag uncertain match for Admin review
+end
+else [Connector fails, times out, or parsing changes]
+connector -> db: Log source failure; continue next connector
+end
+end
+orchestrator -> db: Save end time and per-source summary
+else [No source enabled]
+orchestrator -> db: Record no-source run [status policy TBD]
+end
+note over trigger,entry,orchestrator,connector,source,normalizer,db: Admin verification/publication follows UC-13. A-11/A-13: source access and duplicate-matching rules must be validated. Never bypass login, paywall, CAPTCHA, rate limits, or access controls.
+@enduml

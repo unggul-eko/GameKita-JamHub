@@ -1,0 +1,79 @@
+digraph "AD-05" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-05  |  Pembentukan dan Manajemen Tim\nCreate team, lihat roster, edit tim, transfer captaincy, dan role assignment\nUC-15–UC-17, UC-21 | FR-TEAM-01–04, FR-ROLE-01–02" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	teamaction [label="Pilih proses tim?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	member [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih Create Team</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	input [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengisi informasi tim</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	validate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi field dan aturan nama tim</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	valid [label="Data valid?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.3]
+	error [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan validation errors</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	create [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuat tim dan keanggotaan aktif pembuat</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	captain [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menetapkan pembuat sebagai Ketua Tim awal</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	teamopen [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER / KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka halaman tim</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	membercheck [label="Pengguna anggota aktif?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	deny [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak akses area tim terbatas</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	roster [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan detail tim, ketua, roster, dan role</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	action [label="Aksi ketua?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.35]
+	edit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih edit informasi tim</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	authEdit [label="Masih Ketua Tim saat ini?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.7]
+	denyEdit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak edit karena bukan ketua aktif</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	saveedit [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi dan menyimpan perubahan tim</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	lead [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka pengaturan pengalihan ketua</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	target [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan anggota aktif yang eligible</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	select [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih anggota dan mengonfirmasi transfer</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	checklead [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa ulang ketua saat ini dan status target</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dlead [label="Ketua dan target valid?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.75]
+	leaderr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak transfer; ketua lama tetap berlaku</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	transfer [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengalihkan kepemimpinan ke anggota terpilih</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	roles [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka pengaturan development role</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	authRole [label="Masih Ketua Tim saat ini?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.7]
+	denyRole [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak perubahan role karena bukan ketua aktif</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	choose [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih anggota dan role</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	assignvalid [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi anggota aktif dan role aktif</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	assign [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan atau mengubah penetapan role</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> teamaction
+	teamaction -> member [label="Buat tim"]
+	teamaction -> teamopen [label="Kelola tim"]
+	member -> input
+	input -> validate
+	validate -> valid
+	valid -> error [label=Tidak]
+	error -> input [label=Perbaiki]
+	valid -> create [label=Ya]
+	create -> captain
+	captain -> e
+	teamopen -> membercheck
+	membercheck -> deny [label=Tidak]
+	deny -> e
+	membercheck -> roster [label=Ya]
+	roster -> action
+	action -> e [label="Hanya melihat"]
+	action -> edit [label="Edit info"]
+	action -> lead [label="Transfer ketua"]
+	action -> roles [label="Kelola role"]
+	edit -> authEdit
+	authEdit -> denyEdit [label=Tidak]
+	denyEdit -> e
+	authEdit -> saveedit [label=Ya]
+	saveedit -> e
+	lead -> target
+	target -> select
+	select -> checklead
+	checklead -> dlead
+	dlead -> leaderr [label=Tidak]
+	leaderr -> e
+	dlead -> transfer [label=Ya]
+	transfer -> e
+	roles -> authRole
+	authRole -> denyRole [label=Tidak]
+	denyRole -> e
+	authRole -> choose [label=Ya]
+	choose -> assignvalid
+	assignvalid -> assign
+	assign -> e
+	note05 [label="TBD: field wajib tim, cakupan keunikan nama/limit pembuatan (UC-15); kebijakan visibilitas roster (UC-16); audit history transfer ketua (A-17); satu anggota boleh memiliki beberapa role/primary role (A-07)." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	roles -> note05 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

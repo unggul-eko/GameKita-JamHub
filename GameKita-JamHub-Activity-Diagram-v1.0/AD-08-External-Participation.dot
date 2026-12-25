@@ -1,0 +1,62 @@
+digraph "AD-08" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-08  |  Partisipasi Opportunity Eksternal\nOpen official organizer page, self-report, dan riwayat partisipasi\nUC-26–UC-29 | FR-PART-05–08, FR-PART-07, BR-12" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	user [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER / KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka detail opportunity eksternal</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	mode [label="Mode partisipasi?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.45]
+	individual [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih partisipasi individual</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	team [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#24538C"><B>KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih tim dan roster untuk opportunity</FONT></TD></TR></TABLE>> color="#24538C" fillcolor="#DCEBFF" shape=box style="rounded,filled"]
+	allowed [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa mode, status event, dan URL resmi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	valid [label="Opportunity dan mode valid?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.8]
+	block [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan event tertutup/URL tidak tersedia</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	roster [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa roster tim dan partisipasi per opportunity</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	conflict [label="Ada anggota di tim lain untuk event sama?" color="#A98522" fillcolor="#FFF8DB" height=0.9 margin="0.07,0.04" shape=diamond style=filled width=2.0]
+	conflicterr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memblokir tim dan menunjukkan anggota konflik</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	showlink [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan informasi dan tombol website resmi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	click [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER / KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka link pendaftaran resmi</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	external [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#7652A8"><B>OFFICIAL ORGANIZER WEBSITE</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Pengguna melanjutkan proses di platform penyelenggara</FONT></TD></TR></TABLE>> color="#7652A8" fillcolor="#F1E9FF" shape=box style="rounded,filled"]
+	claim [label="Catat intent / self-report di JamHub?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.85]
+	none [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Tidak mengubah status pendaftaran resmi</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	explain [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menjelaskan bahwa status berikut bersifat self-reported</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	choose [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER / KETUA TIM</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih planned, self-reported registration, atau attendance</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	evidence [label="Ada integrasi/bukti organizer?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.8]
+	self [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan status self-reported dan timestamp</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	verified [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan organizer-verified hanya jika bukti valid tersedia</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	history [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan riwayat partisipasi dan label status</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	viewhist [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#3567A8"><B>MEMBER</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka halaman participation history</FONT></TD></TR></TABLE>> color="#3567A8" fillcolor="#E8F1FF" shape=box style="rounded,filled"]
+	records [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mengambil dan menampilkan riwayat individual/tim</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> user
+	user -> mode
+	mode -> individual [label=Individual]
+	mode -> team [label=Team]
+	individual -> allowed
+	team -> allowed
+	allowed -> valid
+	valid -> block [label=Tidak]
+	block -> e
+	valid -> showlink [label="Ya / individual"]
+	valid -> roster [label="Ya / team"]
+	roster -> conflict
+	conflict -> conflicterr [label=Ya]
+	conflicterr -> e
+	conflict -> showlink [label=Tidak]
+	showlink -> click
+	click -> external
+	external -> claim
+	claim -> none [label=Tidak]
+	none -> viewhist
+	claim -> explain [label=Ya]
+	explain -> choose
+	choose -> evidence
+	evidence -> self [label="Tidak ada bukti"]
+	evidence -> verified [label="Ada bukti valid"]
+	self -> history
+	verified -> history
+	history -> viewhist
+	viewhist -> records
+	records -> e
+	note08 [label="TBD A-14: bukti untuk status organizer-verified. A-15/A-16: roster snapshot dan kebijakan perubahan anggota tim setelah registrasi. Klik link tidak pernah berarti pendaftaran resmi telah berhasil." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	showlink -> note08 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}

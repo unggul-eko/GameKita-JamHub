@@ -1,0 +1,30 @@
+@startuml
+title Sequence Diagram - Approve or Reject Internal Registration\nUC-25 | FR-PART-04, FR-ADMIN-02, BR-11
+hide footbox
+autonumber
+actor "Admin / Panitia Approver*" as reviewer
+boundary "Browser" as browser
+control "Registration Controller" as controller
+control "Participation Service" as service #E6F5EF
+database "MySQL Database" as db
+actor "Member / Ketua Tim" as applicant
+reviewer -> browser: Open internal registration queue
+browser -> controller: GET pending registrations
+controller -> service: Request pending registration list
+service -> db: Load registration, event, applicant/team
+reviewer -> browser: Review details; choose Approve or Reject
+browser -> controller: POST review decision
+controller -> service: Check reviewer permission [A-02]
+service -> db: BEGIN; lock registration; recheck pending + rules
+alt [Approve; eligibility/capacity valid]
+service -> db: Set approved + reviewer + timestamp; COMMIT
+else [Reject]
+service -> db: Set rejected + reviewer + reason; COMMIT
+else [Unauthorized, stale, or validation fails]
+service -> db: ROLLBACK; keep prior status
+end
+service --> controller: Return decision result
+controller --> browser: Show latest registration status
+browser --> applicant: Member/captain can view updated status
+note over reviewer,browser,controller,service,db,applicant: A-02: Panitia needs delegated permission; the permission model is TBD. A-04: capacity and waitlist are TBD.
+@enduml

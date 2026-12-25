@@ -1,0 +1,30 @@
+@startuml
+title Sequence Diagram - Transfer Team Captaincy\nUC-17 | FR-TEAM-03, BR-02, BR-03
+hide footbox
+autonumber
+actor "Current Team Captain" as captain
+boundary "Browser" as browser
+control "Team Controller" as controller
+control "Team Management Service" as service #E6F5EF
+database "MySQL Database" as db
+actor "Target Active Team Member" as target
+captain -> browser: Open team leadership settings
+browser -> controller: GET eligible active team members
+controller -> db: Load current captain and active roster
+controller --> browser: Show eligible transfer targets
+captain -> browser: Select target and confirm transfer
+browser -> controller: POST captain transfer
+controller -> service: Call transferCaptain(team, actor, target)
+service -> db: BEGIN; lock team; recheck captain and target membership
+alt [Actor and target are valid]
+service -> db: Update team captain reference to target
+service -> db: Write audit history only if A-17 is approved
+service -> db: COMMIT; old captain remains active member
+service --> controller: Return new captain details
+controller --> browser: Show transfer success
+else [Actor is not captain or target is not active member]
+service -> db: ROLLBACK; previous captain remains
+controller --> browser: Show error; leadership unchanged
+end
+note over captain,browser,controller,service,db,target: A-17: a dedicated captain-transfer audit table is still TBD. Team creator is initial captain (BR-02).
+@enduml

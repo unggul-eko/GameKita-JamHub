@@ -1,0 +1,110 @@
+@startuml GameKita_JamHub_Use_Case_v1_0
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #2F6FED
+  ArrowColor #8091A5
+}
+skinparam rectangle {
+  BorderColor #17324D
+  FontColor #17324D
+}
+
+actor Visitor as Visitor
+actor Member as Member
+actor "Team Captain\n(team-level status)" as Captain
+actor Admin as Admin
+actor "Panitia / Event Approver\n(A-02: permission TBD)" as Approver
+actor "Daily Scheduler" as Scheduler
+actor "External Event Source\n(API / feed / public page)" as Source
+actor "Official Organizer Website" as Organizer
+
+Captain --|> Member
+
+rectangle "GameKita JamHub System" {
+  package "Account & Opportunity Discovery" {
+    usecase "Register / Log in / Log out" as UC01
+    usecase "Manage Profile & Skills" as UC02
+    usecase "Browse, Search & Filter Opportunities" as UC03
+    usecase "View Opportunity Details" as UC04
+    usecase "Bookmark Opportunity (P1)" as UC05
+    usecase "Suggest External Opportunity (P1)" as UC06
+  }
+  package "Event Integration & Administration" {
+    usecase "Manage Opportunities & Organizers" as UC07
+    usecase "Manage External Source Catalog" as UC08
+    usecase "Trigger Manual Synchronization" as UC09
+    usecase "Run Daily Synchronization" as UC10
+    usecase "Retrieve External Event Data" as UC11
+    usecase "Normalize & Deduplicate Records" as UC12
+    usecase "Review, Verify & Publish Imported Data" as UC13
+    usecase "View Sync Logs & Connector Errors (P1)" as UC14
+  }
+  package "Team Formation & Recruitment" {
+    usecase "Create Team" as UC15
+    usecase "Manage Team & View Roster" as UC16
+    usecase "Transfer Team Captaincy" as UC17
+    usecase "Create & Manage Recruitment Vacancy" as UC18
+    usecase "Browse Vacancy & Apply / Reapply" as UC19
+    usecase "Review & Decide Applications" as UC20
+    usecase "Assign / Change Development Roles" as UC21
+    usecase "Validate Capacity & Add Member Atomically" as UC22
+  }
+  package "Participation Management" {
+    usecase "Submit Individual Internal Registration" as UC23
+    usecase "Submit Team Internal Registration" as UC24
+    usecase "Approve / Reject Internal Registration" as UC25
+    usecase "Open Official External Registration Page" as UC26
+    usecase "Record External Intent / Self-report" as UC27
+    usecase "View Participation History" as UC28
+    usecase "Enforce One-Team-per-Opportunity Rule" as UC29
+    usecase "View Dashboard Summary (P1)" as UC30
+  }
+}
+
+Visitor -- UC03
+Visitor -- UC04
+Member -- UC01
+Member -- UC02
+Member -- UC03
+Member -- UC04
+Member -- UC05
+Member -- UC06
+Member -- UC15
+Member -- UC19
+Member -- UC23
+Member -- UC26
+Member -- UC27
+Member -- UC28
+Captain -- UC16
+Captain -- UC17
+Captain -- UC18
+Captain -- UC20
+Captain -- UC21
+Captain -- UC24
+Admin -- UC07
+Admin -- UC08
+Admin -- UC09
+Admin -- UC13
+Admin -- UC14
+Admin -- UC25
+Admin -- UC30
+Approver -- UC25
+Scheduler -- UC10
+Source -- UC11
+Organizer -- UC26
+UC20 ..> UC22 : <<include>>
+UC10 ..> UC11 : <<include>>
+UC11 ..> UC12 : <<include>>
+UC12 ..> UC13 : <<include>>
+
+note bottom of Visitor
+A-01: public browsing permission is TBD.
+end note
+note bottom of Approver
+A-02: delegation/authorization is TBD.
+end note
+@enduml

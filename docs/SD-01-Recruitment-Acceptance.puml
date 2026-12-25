@@ -1,0 +1,28 @@
+@startuml
+title Sequence Diagram - Accept Recruitment Application\nUC-20 includes UC-22 | FR-REC-04, FR-REC-05, FR-REC-06, BR-07, BR-09
+hide footbox
+autonumber
+actor "Ketua Tim" as captain
+boundary "Browser" as browser
+control "Recruitment Controller" as controller
+control "Recruitment Service" as service #E6F5EF
+database "MySQL Database" as db
+captain -> browser: Klik Accept pada lamaran pending
+browser -> controller: POST accept application
+controller -> service: Authorize captain; acceptApplication()
+service -> db: BEGIN; SELECT vacancy FOR UPDATE
+service -> db: Load application; check status, slots, eligibility
+alt [Vacancy open, slot available, checks pass]
+service -> db: Add team member and assign vacancy role
+service -> db: Set application accepted; update vacancy state
+service -> db: COMMIT
+service --> controller: Acceptance succeeded
+controller --> browser: Redirect with success message
+browser --> captain: Show updated team roster
+else [Full, stale status, or applicant ineligible]
+service -> db: ROLLBACK; no partial changes
+service --> controller: Return failure reason
+controller --> browser: Display error message
+end
+note over captain,browser,controller,service,db: A-09: other pending applications are not automatically expired; this policy is still undecided.
+@enduml

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1077" viewBox="0 0 1700 1077">
+<defs>
+      <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker>
+      <marker id="arrowReturn" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/></marker>
+      <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity=".10"/></filter>
+    </defs>
+<rect x="0" y="0" width="1700" height="1077" fill="#FFFFFF"/>
+<text x="55" y="52" font-family="DejaVu Sans, Arial" font-size="30" font-weight="700" fill="#14243A">Sequence Diagram - Accept Recruitment Application</text>
+<text x="55" y="87" font-family="DejaVu Sans, Arial" font-size="18" fill="#475569">UC-20 includes UC-22 | FR-REC-04, FR-REC-05, FR-REC-06, BR-07, BR-09</text>
+<line x1="55" y1="111" x2="1645" y2="111" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="65" y="386" width="1570" height="533" rx="12" fill="#F8FAFC" fill-opacity="0.70" stroke="#64748B" stroke-width="2"/>
+<path d="M65 416 H1635" stroke="#64748B" stroke-width="1.5"/>
+<path d="M65 386 h250 v30 h-250 z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+<text x="78" y="407" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#334155">ALT  [Vacancy open, slot available, checks pass]</text>
+<line x1="65" y1="703" x2="1635" y2="703" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 5"/>
+<line x1="135.0" y1="145" x2="135.0" y2="992" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="40.0" y="126" width="190" height="62" rx="10" fill="#E7F1FF" stroke="#2B5C91" stroke-width="2" filter="url(#shadow)"/>
+<text x="135.0" y="151" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Ketua Tim</text>
+<line x1="492.5" y1="145" x2="492.5" y2="992" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="397.5" y="126" width="190" height="62" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
+<text x="492.5" y="151" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Browser</text>
+<line x1="850.0" y1="145" x2="850.0" y2="992" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="755.0" y="126" width="190" height="68" rx="10" fill="#E8F0FE" stroke="#315A9A" stroke-width="2" filter="url(#shadow)"/>
+<text x="850.0" y="151" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Recruitment</text>
+<text x="850.0" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Controller</text>
+<line x1="1207.5" y1="145" x2="1207.5" y2="992" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="1112.5" y="126" width="190" height="68" rx="10" fill="#E8F7F2" stroke="#2E7663" stroke-width="2" filter="url(#shadow)"/>
+<text x="1207.5" y="151" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Recruitment</text>
+<text x="1207.5" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">Service</text>
+<line x1="1565.0" y1="145" x2="1565.0" y2="992" stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="1470.0" y="126" width="190" height="62" rx="10" fill="#FFF3D8" stroke="#9A6A16" stroke-width="2" filter="url(#shadow)"/>
+<text x="1565.0" y="151" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" font-weight="700" fill="#1E293B">MySQL Database</text>
+<line x1="143.0" y1="199" x2="478.5" y2="199" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="154.55" y="168" width="318.4" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="313.75" y="183" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Klik Accept pada lamaran pending</text>
+<line x1="500.5" y1="243" x2="836.0" y2="243" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="553.45" y="212" width="235.6" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="671.25" y="227" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">POST accept application</text>
+<line x1="858.0" y1="287" x2="1193.5" y2="287" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="929.35" y="256" width="198.79999999999998" height="41" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1028.75" y="271" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Authorize captain;</text>
+<text x="1028.75" y="288" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">acceptApplication()</text>
+<line x1="1215.5" y1="331" x2="1551.0" y2="331" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1227.05" y="300" width="318.4" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="315" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">BEGIN; SELECT vacancy FOR UPDATE</text>
+<line x1="1215.5" y1="375" x2="1551.0" y2="375" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1231.65" y="344" width="309.2" height="41" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="359" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Load application; check status,</text>
+<text x="1386.25" y="376" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">slots, eligibility</text>
+<line x1="1215.5" y1="463" x2="1551.0" y2="463" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1217.85" y="432" width="336.79999999999995" height="41" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="447" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Add team member and assign vacancy</text>
+<text x="1386.25" y="464" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">role</text>
+<line x1="1215.5" y1="507" x2="1551.0" y2="507" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1227.05" y="476" width="318.4" height="41" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="491" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Set application accepted; update</text>
+<text x="1386.25" y="508" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">vacancy state</text>
+<line x1="1215.5" y1="551" x2="1551.0" y2="551" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1311.25" y="520" width="150" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="535" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">COMMIT</text>
+<line x1="1199.5" y1="595" x2="864.0" y2="595" stroke="#64748B" stroke-width="2.3" stroke-dasharray="8 5" marker-end="url(#arrowReturn)"/>
+<rect x="924.75" y="564" width="208.0" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1028.75" y="579" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Acceptance succeeded</text>
+<line x1="842.0" y1="639" x2="506.5" y2="639" stroke="#64748B" stroke-width="2.3" stroke-dasharray="8 5" marker-end="url(#arrowReturn)"/>
+<rect x="525.85" y="608" width="290.79999999999995" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="671.25" y="623" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Redirect with success message</text>
+<line x1="484.5" y1="683" x2="149.0" y2="683" stroke="#64748B" stroke-width="2.3" stroke-dasharray="8 5" marker-end="url(#arrowReturn)"/>
+<rect x="191.35000000000002" y="652" width="244.79999999999998" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="313.75" y="667" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Show updated team roster</text>
+<rect x="78" y="701" width="720" height="25" fill="#FFFFFF"/>
+<text x="91" y="719" font-family="DejaVu Sans, Arial" font-size="15" font-style="italic" fill="#475569">[Full, stale status, or applicant ineligible]</text>
+<line x1="1215.5" y1="771" x2="1551.0" y2="771" stroke="#334155" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="1245.45" y="740" width="281.59999999999997" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1386.25" y="755" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">ROLLBACK; no partial changes</text>
+<line x1="1199.5" y1="815" x2="864.0" y2="815" stroke="#64748B" stroke-width="2.3" stroke-dasharray="8 5" marker-end="url(#arrowReturn)"/>
+<rect x="920.15" y="784" width="217.2" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1028.75" y="799" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Return failure reason</text>
+<line x1="842.0" y1="859" x2="506.5" y2="859" stroke="#64748B" stroke-width="2.3" stroke-dasharray="8 5" marker-end="url(#arrowReturn)"/>
+<rect x="562.65" y="828" width="217.2" height="23" rx="5" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="671.25" y="843" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="16" fill="#1E293B">Display error message</text>
+<rect x="95" y="924" width="1510" height="43" rx="8" fill="#FFF7D6" stroke="#D6A73C" stroke-width="1.8"/>
+<text x="112" y="947" font-family="DejaVu Sans, Arial" font-size="15" fill="#674D12">A-09: other pending applications are not automatically expired; this policy is still undecided.</text>
+<text x="55" y="1049" font-family="DejaVu Sans, Arial" font-size="15" fill="#64748B">GameKita JamHub | Sequence Diagram v1.0 | Draft for Review</text>
+</svg>

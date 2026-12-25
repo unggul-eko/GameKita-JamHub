@@ -1,0 +1,52 @@
+digraph "AD-03" {
+	bgcolor=white compound=true concentrate=false dpi=180 fontcolor="#172033" fontname="DejaVu Sans" fontsize=18 label="AD-03  |  Administrasi Opportunity dan Verifikasi\nCRUD opportunity/organizer, review usulan/impor, verifikasi, dan publikasi\nUC-06, UC-07, UC-13 | FR-ADMIN-01, FR-ADMIN-03, FR-SRC-08, FR-SRC-10" labelloc=t margin=0.12 nodesep=0.28 pad=0.28 rankdir=TB ranksep=0.42 ratio=compress size="12,8.5" splines=polyline
+	node [color="#667085" fontcolor="#172033" fontname="DejaVu Sans" fontsize=10 margin="0.16,0.10" penwidth=1.2 style=filled]
+	edge [arrowsize=0.75 color="#667085" fontcolor="#475467" fontname="DejaVu Sans" fontsize=9 penwidth=1.15]
+	s [label="" color="#172033" fillcolor="#172033" fixedsize=true height=0.18 shape=circle style=filled width=0.18]
+	admin [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka area administrasi</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	choice [label="Pilih pekerjaan?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.55]
+	manage [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih kelola opportunity atau organizer</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	form [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuat atau mengubah data organizer/opportunity</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	validate [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memvalidasi field, kategori, organizer, dan sumber</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	dvalid [label="Data valid?" color="#A98522" fillcolor="#FFF8DB" height=0.7 margin="0.07,0.04" shape=diamond style=filled width=1.3]
+	error [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan validation error</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	save [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan data; status sesuai kebijakan</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	review [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Membuka antrean kandidat impor/usulan</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	inspect [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan detail, sumber, URL, flag duplikat/konflik</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	compare [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memeriksa kandidat terhadap sumber resmi</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	trust [label="Informasi dapat diverifikasi?" color="#A98522" fillcolor="#FFF8DB" height=0.8 margin="0.07,0.04" shape=diamond style=filled width=1.8]
+	reject [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menolak atau membiarkan kandidat tidak terverifikasi</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	correct [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memperbaiki field yang diizinkan</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	verified [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Mencatat verified, reviewer, dan timestamp</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	publishchoice [label="Publikasikan sekarang?" color="#A98522" fillcolor="#FFF8DB" height=0.75 margin="0.07,0.04" shape=diamond style=filled width=1.6]
+	publish [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#A36A13"><B>ADMIN</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Memilih publish</FONT></TD></TR></TABLE>> color="#A36A13" fillcolor="#FFF1D6" shape=box style="rounded,filled"]
+	visible [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menampilkan opportunity di discovery</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	hold [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8" COLOR="#596579"><B>JAMHUB</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Menyimpan verified tetapi belum published</FONT></TD></TR></TABLE>> color="#596579" fillcolor="#EEF1F5" shape=box style="rounded,filled"]
+	e [label="" color="#172033" fillcolor=white fixedsize=true height=0.22 penwidth=1.6 shape=doublecircle style=filled width=0.22]
+	s -> admin
+	admin -> choice
+	choice -> manage [label="Kelola data"]
+	choice -> review [label="Review impor/usulan"]
+	manage -> form
+	form -> validate
+	validate -> dvalid
+	dvalid -> error [label=Tidak]
+	error -> form [label=Perbaiki]
+	dvalid -> save [label=Ya]
+	save -> e
+	review -> inspect
+	inspect -> compare
+	compare -> trust
+	trust -> reject [label=Tidak]
+	reject -> e
+	trust -> correct [label="Bisa diverifikasi"]
+	correct -> verified
+	verified -> publishchoice
+	publishchoice -> publish [label=Ya]
+	publishchoice -> hold [label=Tidak]
+	publish -> visible
+	visible -> e
+	hold -> e
+	note03 [label="TBD: hak publikasi opportunity internal/panitia (A-03), state lifecycle dan merge/reject state (A-18). Usulan member berprioritas P1." color="#C9A84D" fillcolor="#FFFBEA" fontsize=9 shape=note style=filled]
+	review -> note03 [arrowhead=none color="#C9A84D" constraint=false style=dotted]
+}
